@@ -329,7 +329,7 @@ statistical inefficiency (Chodera et al.) on every logged sample of the producti
 Confidence intervals for the metrics are bootstrapped over the 47 boxes, so the
 correlation between compositions that share a pure-liquid box is included. Each model
 is run once per box. In the Sage reference runs, the spread between independent
-replicates was about 1.13 times the within-run standard error for the enthalpy (1.07
+replicates was about 1.12 times the within-run standard error for the enthalpy (1.07
 times for the density), so single-run confidence intervals are likely to be somewhat too
 narrow.
 
@@ -337,11 +337,11 @@ Sage reference
 --------------
 
 OpenFF Sage (openff-2.3.0) results, averaged over 5 replicates, are used as a reference
-(they are not plotted). They give a ΔHmix MAE of 0.70 kJ/mol (MAZE 7.9), a
+(they are not plotted). They give a ΔHmix MAE of 0.71 kJ/mol (MAZE 8.0), a
 mixture density MAE of 0.0129 g/cm³ (MAZE 13.9) and a V^E MAE of 0.32 cm³/mol
 (MAZE 3.5). Sage misses the strongly exothermic, hydrogen-bonded mixtures pyrrole +
-pyridine and water + pyridine, and gets the sign of ΔHmix wrong at every composition
-for water + pyridine and 1-methylimidazole + ethanol.
+pyridine and water + pyridine. It gets the sign of ΔHmix wrong at every composition
+for 1-methylimidazole + ethanol, and at one of the three for water + pyridine.
 
 Limitations
 -----------
