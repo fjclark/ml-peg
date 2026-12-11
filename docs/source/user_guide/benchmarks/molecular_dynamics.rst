@@ -192,7 +192,7 @@ Summary
 
 Performance in predicting the enthalpy of mixing (ΔHmix), mixture density, excess molar
 volume (V^E) and pure-liquid densities of 10 binary liquid mixtures, at 3 compositions
-each (30 mixture boxes and 19 pure-liquid boxes). The systems are drawn from the OpenFF
+each (30 mixture boxes and 17 pure-liquid boxes). The systems are drawn from the OpenFF
 Sage force-field training and validation data, plus a screen of the NIST ThermoML
 archive for biologically important functional groups the Sage data lack (an N-H amide,
 an imidazole and an ester). They cover hydrogen-bonded, polar, aromatic and non-polar
@@ -220,7 +220,7 @@ and three endothermically (ΔHmix > 0):
    * - water + pyridine
      - Hydrogen-bonded, aqueous
      - < 0
-     - 303.15
+     - 298.15
      - ΔHmix only (no experimental density)
    * - NMP + 1,2-dichloroethane
      - Polar aprotic with a weak C–H donor
@@ -304,8 +304,8 @@ pure-density errors (for Sage, the pure densities alone account for 0.0103 of th
 
 3. V^E MAE (cm³/mol) and MAZE, over the same 27 compositions.
 
-4. Pure density MAE (g/cm³) and MAZE, over all 19 pure-liquid boxes (16 liquids, with
-   water at three temperatures and pyridine at two).
+4. Pure density MAE (g/cm³) and MAZE, over all 17 pure-liquid boxes (16 liquids, with
+   water at two temperatures).
 
 5. Flagged boxes (not scored)
 
@@ -326,7 +326,7 @@ Uncertainties
 
 Mean values and their standard errors are calculated with the autocorrelation-based
 statistical inefficiency (Chodera et al.) on every logged sample of the production data.
-Confidence intervals for the metrics are bootstrapped over the 49 boxes, so the
+Confidence intervals for the metrics are bootstrapped over the 47 boxes, so the
 correlation between compositions that share a pure-liquid box is included. Each model
 is run once per box. In the Sage reference runs, the spread between independent
 replicates was about 1.13 times the within-run standard error for the enthalpy (1.07
@@ -355,7 +355,7 @@ Limitations
 Benchmark speed
 ------------------
 
-Multi-day: 49 boxes × 1.2 ns (73,031 atoms in total), about 130 MACE-OFF23(M) A100
+Multi-day: 47 boxes × 1.2 ns (70,203 atoms in total), about 125 MACE-OFF23(M) A100
 GPU-days per model, the most expensive benchmark in this category.
 
 Pre-computed runs of each model are stored in the ML-PEG S3 bucket and used by default.

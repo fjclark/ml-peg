@@ -7,7 +7,7 @@ liquid densities benchmark already scores most of the pure liquids and mixture
 density errors are mostly pure-density errors. Box means and their
 uncertainties come from the autocorrelation estimator in
 ``ml_peg.analysis.utils.timeseries`` (see ``mixing.py``). Metric confidence
-intervals are bootstrapped at the level of the 49 boxes, so the correlation
+intervals are bootstrapped at the level of the 47 boxes, so the correlation
 between compositions that share pure boxes is included. Every property is
 scored by MAE and by MAZE, which divides each error by a fixed,
 model-independent σ_ref from ``systems.csv`` or ``pure.csv`` (experimental
@@ -1132,7 +1132,7 @@ def metrics(
     dict[str, dict]
         Metric names and values for all models.
     """
-    # A model with no usable runs gets no flag count, rather than 49 missing
+    # A model with no usable runs gets no flag count, rather than 47 missing
     # runs, so its row is empty like any other model without results, and the
     # app hides it
     flagged = {
