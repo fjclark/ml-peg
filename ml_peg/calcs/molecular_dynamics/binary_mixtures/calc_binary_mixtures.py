@@ -13,21 +13,22 @@ from __future__ import annotations
 
 import csv
 from functools import cache
+from io import StringIO
 import os
 from pathlib import Path
 from typing import Any, NamedTuple
+from zipfile import ZipFile
 
 from ase import Atoms, units
 from ase.io import Trajectory, read
 from ase.md.nose_hoover_chain import IsotropicMTKNPT
 from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary
-from filelock import FileLock
 import pandas as pd
 import pytest
 from scipy import constants
 
-from ml_peg.calcs.utils.utils import BENCHMARK_DATA_DIR, download_s3_data
-from ml_peg.data.data import exists
+from ml_peg.calcs.utils.utils import BENCHMARK_DATA_DIR
+from ml_peg.data.data import download, exists
 from ml_peg.models import current_models
 from ml_peg.models.get_models import load_models
 
@@ -261,21 +262,22 @@ def read_box(box_id: int) -> tuple[Atoms, str]:
     tuple[Atoms, str]
         The box and its name.
     """
-    BENCHMARK_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    # Parallel box jobs share the download cache: one at a time downloads and
-    # extracts the zip, and reads its box before another extracts over it
-    with FileLock(BENCHMARK_DATA_DIR / f"{DATA_ZIP}.lock"):
-        data_path = (
-            download_s3_data(filename=DATA_ZIP, key=DATA_KEY) / "binary_mixtures"
-        )
-        # Index boxes.csv rather than globbing, so stale boxes left in the cache by
-        # an older zip extracted to the same directory are never picked up
-        box_ids = sorted(pd.read_csv(data_path / "boxes.csv").box_id)
+    # Parallel box jobs share the download cache, so read from the zip rather than
+    # extract it: file locks do not work between nodes on every file system, and a job
+    # could read a file that another is extracting. The download is safe, as boto3
+    # writes a temporary file and renames it when complete.
+    zip_path = BENCHMARK_DATA_DIR / DATA_ZIP
+    if not zip_path.exists():
+        download(key=DATA_KEY, filename=zip_path)
+    with ZipFile(zip_path) as data:
+        with data.open("binary_mixtures/boxes.csv") as handle:
+            box_ids = sorted(pd.read_csv(handle).box_id)
         assert box_id in range(len(box_ids)), (
             f"box_id must be between 0 and {len(box_ids) - 1}"
         )
         name = str(box_ids[box_id])
-        return read(data_path / "boxes" / f"{name}.xyz"), name
+        text = data.read(f"binary_mixtures/boxes/{name}.xyz").decode()
+    return read(StringIO(text), format="extxyz"), name
 
 
 @pytest.mark.multi_day
